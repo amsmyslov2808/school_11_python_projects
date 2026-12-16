@@ -5,11 +5,13 @@ from contextlib import closing
 
 
 class OperationsRepository:
+    # Открывает подключение к базе данных.
     def __get_connection(self):
         connection = sqlite3.connect("model/db_files/nesber.db")
         connection.row_factory = sqlite3.Row
         return connection
 
+    # Добавляет перевод в историю операций.
     def add_new_operation(self, operation: Operation):
         with closing(self.__get_connection()) as connection:
 
@@ -28,6 +30,7 @@ class OperationsRepository:
                 ),
             )
 
+    # Возвращает до 30 последних переводов пользователя.
     def get_last_30_operations_for_user(self, user_id: int):
         # Два JOIN нужны, чтобы получить номера карт отправителя и получателя.
         # В историю входят и исходящие, и входящие переводы пользователя.

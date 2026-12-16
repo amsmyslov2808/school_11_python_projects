@@ -4,12 +4,14 @@ from contextlib import closing
 
 
 class UsersRepository:
+    # Открывает подключение к базе данных.
     def __get_connection(self):
         connection = sqlite3.connect("model/db_files/nesber.db")
         # Имена столбцов станут ключами в dict(data) при создании User.
         connection.row_factory = sqlite3.Row
         return connection
 
+    # Добавляет запись о новом пользователе.
     def add_new_user(self, user: User):
         with closing(self.__get_connection()) as connection:
 
@@ -21,6 +23,7 @@ class UsersRepository:
                 (user.chat_id, user.full_name, user.birth_date, user.phone_number),
             )
 
+    # Обновляет данные пользователя по его ID.
     def update_user_by_id(self, user: User, id: int):
         with closing(self.__get_connection()) as connection:
 
@@ -36,6 +39,7 @@ class UsersRepository:
                 (user.chat_id, user.full_name, user.birth_date, user.phone_number, id),
             )
 
+    # Ищет пользователя по его ID в базе.
     def get_user_by_id(self, id: int):
         with closing(self.__get_connection()) as connection:
             data = connection.execute(
@@ -50,7 +54,7 @@ class UsersRepository:
 
             return User(**dict(data))
 
-    # По chat_id из Telegram можно найти запись без внутреннего ID пользователя.
+    # Ищет пользователя по ID чата в Telegram.
     def get_user_by_chat_id(self, chat_id: int):
         with closing(self.__get_connection()) as connection:
             data = connection.execute(
