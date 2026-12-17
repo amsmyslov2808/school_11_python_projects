@@ -1,6 +1,7 @@
 import telebot
 from telebot.storage import StateMemoryStorage
 
+# @ne_sber_bot
 bot = telebot.TeleBot(
     token="9070266763:AAGzqC0Fz6aNbUQZddpsNePMTADgZxJ9T8c",
     state_storage=StateMemoryStorage(),
