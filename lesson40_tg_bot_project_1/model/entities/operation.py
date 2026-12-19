@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 
+# При записи перевода карты указываются по их ID в базе.
 @dataclass
 class Operation:
     id: int

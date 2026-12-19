@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 
+# При чтении истории к переводу подставляются номера обеих карт.
 @dataclass
 class OperationWithCardNumber:
     id: int

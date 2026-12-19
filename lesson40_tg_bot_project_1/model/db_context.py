@@ -3,6 +3,7 @@ from model.repositories.operations_repository import OperationsRepository
 from model.repositories.users_repository import UsersRepository
 
 
+# Хранит репозитории и предоставляет к ним доступ сервисам.
 class DBContext:
     __cards_repository: CardsRepository
     __operations_repository: OperationsRepository

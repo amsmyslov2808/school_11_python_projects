@@ -34,7 +34,35 @@ def show_screen_1_register_offer(
 def show_screen_6_show_main_menu(
     chat_id: int, message_thread_id: int, state: StateContext, user: User
 ):
-    pass
+    full_name = user.full_name
+    total_money = command_start_services.get_total_money_for_user(user.id)
+
+    output_text = f"{full_name}, Добро пожаловать в Банк NeSber!\n\nОбщий баланс на ваших картах: {total_money} руб."
+
+    inline_keyboard = types.InlineKeyboardMarkup()
+
+    inline_keyboard.add(types.InlineKeyboardButton("Карты", callback_data="cards"))
+
+    inline_keyboard.add(
+        types.InlineKeyboardButton(
+            "История операций", callback_data="operations_history"
+        )
+    )
+
+    inline_keyboard.add(
+        types.InlineKeyboardButton("Персональные данные", callback_data="user_data")
+    )
+
+    # Данные пользователя будут доступны следующим обработчикам.
+    state.add_data(user=user)
+    state.set(BotStates.screen_6_show_main_menu)
+
+    bot.send_message(
+        chat_id,
+        output_text,
+        message_thread_id=message_thread_id,
+        reply_markup=inline_keyboard,
+    )
 
 
 @bot.message_handler(commands=["start"])
@@ -42,6 +70,7 @@ def process_command_start(message: types.Message, state: StateContext):
     chat_id = message.chat.id
     message_thread_id = message.message_thread_id
 
+    # Новый чат получает приглашение к регистрации, знакомый — главное меню.
     user = command_start_services.find_user_by_chat_id(chat_id)
 
     if user == None:

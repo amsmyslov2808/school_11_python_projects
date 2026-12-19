@@ -3,8 +3,10 @@ from telebot.states.sync.middleware import StateMiddleware
 
 from bot_instance import bot
 
+# При импорте модуль регистрирует обработчик /start.
 from ui import command_start_handler
 
+# Фильтр проверяет текущее состояние, middleware передаёт его в обработчики.
 bot.add_custom_filter(custom_filters.StateFilter(bot))
 bot.setup_middleware(StateMiddleware(bot))
 
