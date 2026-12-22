@@ -11,7 +11,11 @@ from datetime import datetime, date
 def show_screen_4_input_phone_number(
     chat_id: int, message_thread_id: int, state: StateContext
 ):
-    pass
+    output_text = "Ваша Дата рождения успешно сохранена.\n\nВведите Ваш номер телефона в формате 89991234567"
+
+    state.set(BotStates.screen_4_input_phone_number)
+
+    bot.send_message(chat_id, output_text, message_thread_id=message_thread_id)
 
 
 def show_error(chat_id: int, message_thread_id: int):

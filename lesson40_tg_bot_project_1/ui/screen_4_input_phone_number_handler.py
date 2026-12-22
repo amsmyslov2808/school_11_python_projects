@@ -1,0 +1,49 @@
+from bot_instance import bot
+
+from telebot import types
+from telebot.states.sync.context import StateContext
+
+from ui.states import BotStates
+
+
+def show_screen_5_check_register_data(
+    chat_id: int, message_thread_id: int, state: StateContext
+):
+    pass
+
+
+def show_error(chat_id: int, message_thread_id: int):
+    output_text = "Ошибка. Номер телефона должен быть в формате 89991234567. Пожалуйста введите Номер телефона ещё раз."
+
+    bot.send_message(chat_id, output_text, message_thread_id=message_thread_id)
+
+
+def is_correct_phone_number(phone_number: str) -> bool:
+    if len(phone_number) != 11:
+        return False
+
+    if phone_number.startswith("8") == False:
+        return False
+
+    if phone_number.isdigit() == False:
+        return False
+
+    return True
+
+
+@bot.message_handler(
+    state=BotStates.screen_4_input_phone_number, content_types=["text"]
+)
+def process_screen_4_input_phone_number(message: types.Message, state: StateContext):
+    chat_id = message.chat.id
+    message_thread_id = message.message_thread_id
+
+    phone_number = message.text.strip()
+
+    if is_correct_phone_number(phone_number) == False:
+        show_error(chat_id, message_thread_id)
+        return
+
+    state.add_data(phone_number=phone_number)
+
+    show_screen_5_check_register_data(chat_id, message_thread_id, state)
