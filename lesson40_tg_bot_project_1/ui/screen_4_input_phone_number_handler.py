@@ -22,7 +22,7 @@ def is_correct_phone_number(phone_number: str) -> bool:
     if len(phone_number) != 11:
         return False
 
-    if phone_number.startswith("8") == False:
+    if phone_number.startswith("89") == False:
         return False
 
     if phone_number.isdigit() == False:
