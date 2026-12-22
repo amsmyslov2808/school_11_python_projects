@@ -9,7 +9,9 @@ from ui.states import BotStates
 def show_screen_3_input_birth_date(
     chat_id: int, message_thread_id: int, state: StateContext
 ):
-    output_text = "Введите дату рождения в формате ДД.ММ.ГГГГ"
+    output_text = (
+        "Ваше ФИО успешно сохранено.\n\nВведите дату рождения в формате ДД.ММ.ГГГГ"
+    )
 
     state.set(BotStates.screen_3_input_birth_date)
 
