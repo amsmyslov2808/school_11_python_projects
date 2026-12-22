@@ -29,7 +29,7 @@ def process_screen_2_input_full_name(message: types.Message, state: StateContext
 
     full_name = message.text.strip()
 
-    if full_name < 2 or full_name > 30:
+    if len(full_name) < 2 or len(full_name) > 30:
         show_error(chat_id, message_thread_id)
         return
 
