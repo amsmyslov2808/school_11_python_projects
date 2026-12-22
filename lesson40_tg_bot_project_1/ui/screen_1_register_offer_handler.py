@@ -11,7 +11,6 @@ def show_screen_2_input_full_name(
 ):
     output_text = "Введите своё ФИО"
 
-    state.delete()
     state.set(BotStates.screen_2_input_full_name)
 
     bot.send_message(chat_id, output_text, message_thread_id=message_thread_id)
@@ -25,5 +24,7 @@ def process_state_screen_1_register_offer(
     message_thread_id = call.message.message_thread_id
 
     bot.answer_callback_query(call.id)
+
+    state.delete()
 
     show_screen_2_input_full_name(chat_id, message_thread_id, state)
