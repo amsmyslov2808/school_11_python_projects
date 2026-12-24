@@ -19,7 +19,7 @@ def show_screen_3_input_birth_date(
 
 
 def show_error(chat_id: int, message_thread_id: int):
-    output_text = "Ошибка. Длина ФИО должна быть от 2 до 30 символов. Пожалуйста введите ФИО ещё раз."
+    output_text = "Ошибка. Длина ФИО должна быть от 2 до 75 символов. Пожалуйста введите ФИО ещё раз."
 
     bot.send_message(chat_id, output_text, message_thread_id=message_thread_id)
 
@@ -31,7 +31,7 @@ def process_screen_2_input_full_name(message: types.Message, state: StateContext
 
     full_name = message.text.strip()
 
-    if len(full_name) < 2 or len(full_name) > 30:
+    if len(full_name) < 2 or len(full_name) > 75:
         # Состояние остаётся прежним, поэтому следующий ответ проверим снова.
         show_error(chat_id, message_thread_id)
         return

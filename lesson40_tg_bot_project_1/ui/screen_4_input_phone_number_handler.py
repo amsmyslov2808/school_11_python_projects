@@ -9,8 +9,40 @@ from ui.states import BotStates
 def show_screen_5_check_register_data(
     chat_id: int, message_thread_id: int, state: StateContext
 ):
-    # Здесь предстоит показать анкету для проверки перед регистрацией.
-    pass
+    full_name = ""
+    birth_date = ""
+    phone_number = ""
+
+    with state.data() as data:
+        full_name = data["full_name"]
+        birth_date = data["birth_date"]
+        phone_number = data["phone_number"]
+
+    output_text = (
+        f"Проверьте правильность введённых данных\n\n"
+        f"ФИО: {full_name}\n"
+        f"Дата рождения: {birth_date}\n"
+        f"Номер телефона: {phone_number}\n"
+    )
+
+    inline_keyboard = types.InlineKeyboardMarkup()
+
+    inline_keyboard.add(
+        types.InlineKeyboardButton("Подтверждаю", callback_data="accepted")
+    )
+
+    inline_keyboard.add(
+        types.InlineKeyboardButton("Ошибка ввода", callback_data="error")
+    )
+
+    state.set(BotStates.screen_5_check_register_data)
+
+    bot.send_message(
+        chat_id,
+        output_text,
+        message_thread_id=message_thread_id,
+        reply_markup=inline_keyboard,
+    )
 
 
 def show_error(chat_id: int, message_thread_id: int):

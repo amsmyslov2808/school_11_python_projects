@@ -3,7 +3,7 @@ from bot_instance import bot
 from telebot import types
 from telebot.states.sync.context import StateContext
 
-import services.command_start_services as command_start_services
+import services.command_start_service as service_layer
 
 from model.entities.user import User
 
@@ -36,7 +36,7 @@ def show_screen_6_show_main_menu(
     chat_id: int, message_thread_id: int, state: StateContext, user: User
 ):
     full_name = user.full_name
-    total_money = command_start_services.get_total_money_for_user(user.id)
+    total_money = service_layer.get_total_money_for_user(user.id)
 
     output_text = f"{full_name}, Добро пожаловать в Банк NeSber!\n\nОбщий баланс на ваших картах: {total_money} руб."
 
@@ -73,7 +73,7 @@ def process_command_start(message: types.Message, state: StateContext):
     message_thread_id = message.message_thread_id
 
     # Новый чат получает приглашение к регистрации, знакомый — главное меню.
-    user = command_start_services.find_user_by_chat_id(chat_id)
+    user = service_layer.find_user_by_chat_id(chat_id)
 
     if user == None:
         show_screen_1_register_offer(chat_id, message_thread_id, state)

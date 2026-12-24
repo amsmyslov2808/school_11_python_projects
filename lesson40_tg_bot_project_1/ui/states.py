@@ -10,3 +10,4 @@ class BotStates(StatesGroup):
     screen_4_input_phone_number = State()
     screen_5_check_register_data = State()
     screen_6_show_main_menu = State()
+    the_end_of_process = State()
