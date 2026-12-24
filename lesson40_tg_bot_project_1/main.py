@@ -4,6 +4,7 @@ from telebot.states.sync.middleware import StateMiddleware
 from bot_instance import bot
 
 # При импорте модуль регистрирует обработчик /start.
+# Декораторы срабатывают при импорте. Экраны 3 и 4 пока не подключены.
 from ui import command_start_handler
 from ui import screen_1_register_offer_handler
 from ui import screen_2_input_full_name_handler
@@ -13,4 +14,5 @@ bot.add_custom_filter(custom_filters.StateFilter(bot))
 bot.setup_middleware(StateMiddleware(bot))
 
 print("NeSber запущен")
+# Бот постоянно запрашивает у Telegram новые сообщения и нажатия кнопок.
 bot.infinity_polling()

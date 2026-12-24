@@ -29,6 +29,7 @@ def is_correct_date(birth_date: str) -> bool:
         return False
 
     try:
+        # strptime проверяет и календарь, поэтому 31.02.2000 вызовет ошибку.
         parsed_date = datetime.strptime(birth_date, "%d.%m.%Y").date()
         min_date = date(1910, 1, 1)
         max_date = date(2007, 12, 31)
@@ -46,6 +47,7 @@ def process_screen_3_input_birth_date(message: types.Message, state: StateContex
     birth_date = message.text.strip()
 
     if is_correct_date(birth_date) == False:
+        # Состояние остаётся прежним, поэтому следующий ответ проверим снова.
         show_error(chat_id, message_thread_id)
         return
 

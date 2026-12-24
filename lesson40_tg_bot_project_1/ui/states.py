@@ -2,6 +2,7 @@ from telebot.states import State, StatesGroup
 
 
 # Состояния соответствуют шагам регистрации и главному меню.
+# Фильтр state выбирает обработчик по тому, какого ответа сейчас ждёт бот.
 class BotStates(StatesGroup):
     screen_1_register_offer = State()
     screen_2_input_full_name = State()

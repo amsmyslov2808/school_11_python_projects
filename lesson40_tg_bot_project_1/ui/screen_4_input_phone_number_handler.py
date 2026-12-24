@@ -9,6 +9,7 @@ from ui.states import BotStates
 def show_screen_5_check_register_data(
     chat_id: int, message_thread_id: int, state: StateContext
 ):
+    # Здесь предстоит показать анкету для проверки перед регистрацией.
     pass
 
 
@@ -41,6 +42,7 @@ def process_screen_4_input_phone_number(message: types.Message, state: StateCont
     phone_number = message.text.strip()
 
     if is_correct_phone_number(phone_number) == False:
+        # Состояние остаётся прежним, поэтому следующий ответ проверим снова.
         show_error(chat_id, message_thread_id)
         return
 

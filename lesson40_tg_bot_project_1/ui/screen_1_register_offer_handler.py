@@ -23,8 +23,10 @@ def process_state_screen_1_register_offer(
     chat_id = call.message.chat.id
     message_thread_id = call.message.message_thread_id
 
+    # Подтверждаем нажатие, чтобы Telegram убрал индикатор загрузки.
     bot.answer_callback_query(call.id)
 
+    # Очищаем состояние и данные предыдущего диалога перед вводом ФИО.
     state.delete()
 
     show_screen_2_input_full_name(chat_id, message_thread_id, state)

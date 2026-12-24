@@ -33,6 +33,7 @@ class CardsRepository:
                 (user_id,),
             ).fetchall()
 
+            # Для каждой строки ** передаёт поля по имени, например Card(id=1, ...).
             return [Card(**dict(item)) for item in data]
 
     # Ищет карту по её ID.
@@ -63,4 +64,5 @@ class CardsRepository:
             if data is None:
                 return 0
 
+            # Если карт нет, SUM возвращает NULL, который Python читает как None.
             return data["total"]

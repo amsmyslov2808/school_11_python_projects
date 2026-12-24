@@ -15,6 +15,7 @@ def show_screen_1_register_offer(
 ):
     output_text = "Добро пожаловать в Банк NeSber!\n\nДля начала работы, пожалуйста, зарегистрируйтесь в системе."
 
+    # При нажатии Telegram пришлёт значение callback_data в поле call.data.
     inline_keyboard = types.InlineKeyboardMarkup()
 
     inline_keyboard.add(
@@ -68,6 +69,7 @@ def show_screen_6_show_main_menu(
 @bot.message_handler(commands=["start"])
 def process_command_start(message: types.Message, state: StateContext):
     chat_id = message.chat.id
+    # В группе с темами этот ID позволяет ответить в той же теме.
     message_thread_id = message.message_thread_id
 
     # Новый чат получает приглашение к регистрации, знакомый — главное меню.

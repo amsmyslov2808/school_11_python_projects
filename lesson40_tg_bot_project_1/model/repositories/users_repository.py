@@ -15,6 +15,7 @@ class UsersRepository:
     def add_new_user(self, user: User):
         with closing(self.__get_connection()) as connection:
 
+            # SQLite подставляет значения из кортежа вместо знаков ? по порядку.
             connection.execute(
                 """
                 INSERT INTO users (chat_id, full_name, birth_date, phone_number)
@@ -61,6 +62,7 @@ class UsersRepository:
                 """
                     SELECT * FROM users WHERE chat_id=?
                     """,
+                # Запятая создаёт кортеж из одного элемента для параметра запроса.
                 (chat_id,),
             ).fetchone()
 

@@ -32,9 +32,11 @@ def process_screen_2_input_full_name(message: types.Message, state: StateContext
     full_name = message.text.strip()
 
     if len(full_name) < 2 or len(full_name) > 30:
+        # Состояние остаётся прежним, поэтому следующий ответ проверим снова.
         show_error(chat_id, message_thread_id)
         return
 
+    # ФИО пока хранится в памяти диалога. Следующие шаги дополнят анкету.
     state.add_data(full_name=full_name)
 
     show_screen_3_input_birth_date(chat_id, message_thread_id, state)
