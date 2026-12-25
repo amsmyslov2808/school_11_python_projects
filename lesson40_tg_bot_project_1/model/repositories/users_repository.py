@@ -23,6 +23,7 @@ class UsersRepository:
                 """,
                 (user.chat_id, user.full_name, user.birth_date, user.phone_number),
             )
+            connection.commit()
 
     # Обновляет данные пользователя по его ID.
     def update_user_by_id(self, user: User, id: int):
@@ -39,6 +40,7 @@ class UsersRepository:
                 """,
                 (user.chat_id, user.full_name, user.birth_date, user.phone_number, id),
             )
+            connection.commit()
 
     # Ищет пользователя по его ID в базе.
     def get_user_by_id(self, id: int):

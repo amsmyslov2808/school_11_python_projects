@@ -29,6 +29,7 @@ class OperationsRepository:
                     operation.transfer_datetime,
                 ),
             )
+            connection.commit()
 
     # Возвращает до 30 последних переводов пользователя.
     def get_last_30_operations_for_user(self, user_id: int):

@@ -22,6 +22,7 @@ class CardsRepository:
                     """,
                 (card.user_id, card.card_number, card.balance),
             )
+            connection.commit()
 
     # Возвращает все карты пользователя.
     def get_all_cards_for_user(self, user_id: int):
